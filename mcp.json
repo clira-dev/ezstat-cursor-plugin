@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ezstat": {
+      "url": "https://mcp.ezstat.dev",
+      "headers": {
+        "Authorization": "Bearer ${EZSTAT_API_KEY}"
+      }
+    }
+  }
+}
