@@ -1,0 +1,37 @@
+{
+  "name": "ezstat",
+  "version": "1.0.0",
+  "description": "Record counters and values, read stats, ask questions about your metrics, and set webhook or Slack alerts with EzStat, a simple hosted metrics API.",
+  "author": {
+    "name": "EzStat",
+    "email": "hello@ezstat.dev"
+  },
+  "homepage": "https://ezstat.dev/mcp?ref=cursor-plugin",
+  "repository": "https://github.com/clira-dev/ezstat-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "metrics",
+    "monitoring",
+    "analytics",
+    "observability",
+    "statsd",
+    "stathat",
+    "alerts",
+    "mcp",
+    "ezstat"
+  ],
+  "logo": "assets/logo.png",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "EZSTAT_API_KEY": {
+        "type": "string",
+        "title": "EzStat API key",
+        "description": "Your EzStat API key (create one free, no card, at https://ezstat.dev/?ref=cursor-plugin)"
+      }
+    },
+    "required": [
+      "EZSTAT_API_KEY"
+    ]
+  }
+}
