@@ -1,0 +1,13 @@
+---
+description: Conventions for adding EzStat metrics to application code. Apply when adding, renaming or reviewing EzStat tracking calls.
+alwaysApply: false
+---
+
+- Send EzStat calls from server-side code only; the API key is a secret. Read it from `EZSTAT_API_KEY` and list it in `.env.example` without a value.
+- Prefer the v1 routes: `POST https://api.ezstat.dev/api/v1/stats/<name>/count` with `{"count": n}` for counters, `/value` with `{"value": x}` for measurements, `Authorization: Bearer $EZSTAT_API_KEY`.
+- A stat name keeps its kind: never send `value` to a counter or `count` to a value stat.
+- Names: letters, numbers, `_`, `-`, `.`; up to 128 chars; name the event (`orders.paid`), not the code path.
+- Timestamps are Unix seconds. For safe retries send the same explicit timestamp and `ikey` on every attempt.
+- Use a short timeout (2 to 5 s), fire and forget, and log failures instead of surfacing them to users.
+- Set a custom User-Agent; the default `Python-urllib` and `libwww-perl` agents are blocked with a 403.
+- Docs: https://ezstat.dev/docs?ref=cursor-plugin
