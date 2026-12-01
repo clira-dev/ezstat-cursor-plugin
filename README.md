@@ -11,7 +11,7 @@ This package lets your AI agent record and read metrics and manage alerts.
 
 - **Skill `ezstat-metrics`:** teaches the agent when and how to record counters and
   values, read stats, set alerts, and instrument code safely (curl or MCP).
-- **EzStat MCP server** with seven tools:
+- **EzStat MCP server** (on paid plans) with seven tools:
 
 | Tool | What it does |
 | --- | --- |
@@ -32,19 +32,19 @@ install. Set `EZSTAT_API_KEY` when Cursor asks for the plugin's variables.
 and open Customize to confirm the `ezstat-metrics` skill, the instrumentation rule and the
 `ezstat` MCP server.
 
-The plugin uses the hosted MCP server at `https://mcp.ezstat.dev` and sends your key as a
+The plugin uses the hosted MCP server at `https://mcp.ezstat.dev` (MCP is on paid plans) and sends your key as a
 Bearer header. To run the server locally instead, add this to `.cursor/mcp.json`:
 
 ```json
 {"mcpServers": {"ezstat": {"command": "npx", "args": ["-y", "ezstat-mcp-server"], "env": {"EZSTAT_API_KEY": "YOUR_KEY"}}}}
 ```
 
-You need an EzStat API key: create one at https://ezstat.dev/?ref=cursor-plugin (the Free plan needs no card).
+You need an EzStat API key: create one at https://ezstat.dev/?ref=cursor-plugin (the Free plan needs no card). MCP is on paid plans.
 Keep the key out of git; every option below reads it from your settings or environment.
 
 ## Plans
 
-Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention). Indie $19, Pro $49, Scale $99 per month (USD). Threshold alerts by webhook or Slack from Indie up; Smart Alerts on Pro. Email alerts are coming soon. See https://ezstat.dev/pricing?ref=cursor-plugin.
+Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention). Indie $19, Pro $49, Scale $99 per month (USD). Threshold alerts by webhook or Slack from Indie up; Smart Alerts on Pro. MCP is on paid plans. Email alerts are coming soon. See https://ezstat.dev/pricing?ref=cursor-plugin.
 
 ## Links
 
