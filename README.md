@@ -25,10 +25,17 @@ This package lets your AI agent record and read metrics and manage alerts.
 
 ## Install
 
-**From the marketplace:** search for EzStat in Customize (or cursor.directory) and
-install. Set `EZSTAT_API_KEY` when Cursor asks for the plugin's variables.
+Install from GitHub as a local plugin: clone this repository into Cursor's local
+plugins folder, reload the window, and open Customize to confirm it is loaded. Set
+`EZSTAT_API_KEY` in your environment or MCP settings (the plugin sends it as a Bearer header).
 
-**Test locally:** copy this folder to `~/.cursor/plugins/local/ezstat`, reload the window,
+```sh
+git clone https://github.com/clira-dev/ezstat-cursor-plugin ~/.cursor/plugins/local/ezstat
+```
+
+This plugin is not listed in the Cursor marketplace yet, so install it from GitHub as shown above.
+
+**From a local checkout:** copy this folder to `~/.cursor/plugins/local/ezstat`, reload the window,
 and open Customize to confirm the `ezstat-metrics` skill, the instrumentation rule and the
 `ezstat` MCP server.
 
